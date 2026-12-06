@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/cover.png" alt="KNN Classifier cover" width="100%" />
+<img src="assets/KNN-Classifier-cover-rounded.png" alt="KNN Classifier cover" width="100%" />
 
 # KNN Classifier
 
