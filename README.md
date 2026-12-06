@@ -1,347 +1,150 @@
-# K-Nearest Neighbors (KNN) Classifier from Scratch
+<div align="center">
 
-This repository contains a Python implementation of a K-Nearest Neighbors (KNN) classifier from scratch. The KNN classifier is applied to the "BankNote_Authentication" dataset, which consists of four features (variance, skew, curtosis, and entropy) and a class attribute indicating whether a banknote is real or forged.
+<img src="assets/cover.png" alt="KNN Classifier cover" width="100%" />
 
-## Dataset
+# KNN Classifier
 
-The dataset used for training and testing the KNN classifier is provided in the "BankNote_Authentication.csv" file. The dataset is loaded into a pandas DataFrame and then shuffled to ensure randomization during training and testing.
+**k-Nearest Neighbours written from scratch with NumPy, telling genuine banknotes from forgeries with up to 100% test accuracy, swept over every k from 1 to 67 and written up as an auto-generated PDF report.**
 
-## KNN Classifier Implementation
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy" />
+  <img src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="pandas" />
+  <img src="https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge" alt="Matplotlib" />
+</p>
 
-The KNN classifier is implemented in the `KNN_Classifier` class. The class takes the following inputs during initialization:
+<a href="https://khaledashraf.vercel.app/en/projects/knn-classifier"><b>Portfolio</b></a> &nbsp;•&nbsp; <a href="https://github.com/KhaledAshrafH/KNN-Classifier/issues"><b>Report an Issue</b></a>
 
-- `x_train`: The training data features.
-- `y_train`: The training data labels.
-- `x_test`: The test data features.
-- `k`: The number of nearest neighbors to consider.
+</div>
 
-The KNN classifier consists of the following methods:
+---
 
-### 1. `euclidean_distance`
+## 📖 About
 
-This method calculates the Euclidean distance between a training row and a test row. It takes two input vectors and computes the Euclidean distance according to the formula:
-```
-distance = sqrt(sum((x_train_row[i] - x_test_row[i])^2))
-```
+**KNN Classifier** decides whether a banknote is **genuine or forged** from four numbers measured on its image. The classifier is written **from scratch**: no `fit()` from a library, just Euclidean distances, a sort and a vote. The script then tries **every k from 1 to 67**, plots accuracy against k and writes everything to a PDF report.
 
-### 2. `predict`
+| | |
+|---|---|
+| 🗂️ **Dataset** | 1,372 banknotes · 4 features (`variance`, `skewness`, `curtosis`, `entropy`) · classes 0 / 1 (762 / 610) |
+| ✂️ **Split** | Shuffled, then the first **960** rows train and the other **412** test (70 / 30) |
+| 🔢 **k values** | 1 → 67, one full prediction pass per k |
+| 🎯 **Accuracy** | **96.8–100%** for every k over 20 shuffles; **100%** for k = 1–10 in a sample run |
+| ✅ **Checked against scikit-learn** | Same predictions as `KNeighborsClassifier` for **every odd k** (20 shuffles) |
+| 📄 **Output** | `output.png` (accuracy vs k) and `KNN_Report.pdf` |
 
-This method predicts the class for each test point based on the K-nearest neighbors in the training data. For each test point, the Euclidean distance is calculated between the test point and all training points. The K-nearest neighbors with the smallest distances are determined, and their corresponding class labels are counted. If there is a tie in the number of votes for different classes, the tie is broken in favor of the class that comes first in the training data.
+## 🔄 How It Works
 
-### 3. `calc_accuracy`
-
-This method calculates the accuracy of the KNN classifier by comparing the predicted labels with the true labels for the test data. The accuracy is computed as the ratio of correctly classified instances to the total number of instances in the test set.
-
-## Normalization
-
-Before training and testing the KNN classifier, the feature columns are normalized separately using the mean and standard deviation of the values in the training data. Each feature is transformed using the function:
-```
-f(v) = (v - mean) / std
-```
-
-This normalization ensures that each feature contributes equally to the distance calculation.
-
-## Training and Testing
-
-The dataset is split into 70% for training and 30% for testing. The training and test sets are created by dividing the feature and label arrays accordingly.
-
-The KNN classifier is then trained on the training data and tested on the test data for different values of K ranging from 1 to 9. For each value of K, the classifier's accuracy is calculated and stored in a list.
-
-## Experiment
-
-The KNN classifier is evaluated using different values of K ranging from 1 to 15. The accuracy of the classifier is measured for each K value, and the results are summarized in the following table:
-
-<div class="WordSection1" align="center"><p class="MsoBodyText" align="center" style="margin-top:3.3pt;margin-right:128.15pt;
-margin-bottom:0cm;margin-left:127.25pt;margin-bottom:.0001pt;text-align:center"><table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0" style="margin-left:5.8pt;border-collapse:collapse;mso-table-layout-alt:fixed;
- border:none;mso-border-alt:solid black .75pt;mso-yfti-tbllook:480;mso-padding-alt:
- 0cm 0cm 0cm 0cm;mso-border-insideh:.75pt solid black;mso-border-insidev:.75pt solid black">
- <tbody><tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  mso-border-alt:solid black .75pt;background:#103E91;padding:0cm 0cm 0cm 0cm;
-  height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-top:.75pt;margin-right:
-  0cm;margin-bottom:0cm;margin-left:.55pt;margin-bottom:.0001pt;text-align:
-  center"><b style="mso-bidi-font-weight:normal"><span style="font-size:16.0pt;
-  mso-bidi-font-size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-hansi-font-family:
-  &quot;Arial MT&quot;;mso-bidi-font-family:&quot;Arial MT&quot;;color:white"><b>K</b></span></b><b style="mso-bidi-font-weight:normal"><span style="font-size:16.0pt;mso-bidi-font-size:
-  11.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-hansi-font-family:&quot;Arial MT&quot;;
-  mso-bidi-font-family:&quot;Arial MT&quot;"><o:p></o:p></span></b></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-left:none;mso-border-left-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  background:#103E91;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><b style="mso-bidi-font-weight:normal"><span style="font-size:16.0pt;
-  mso-bidi-font-size:11.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-hansi-font-family:
-  &quot;Arial MT&quot;;mso-bidi-font-family:&quot;Arial MT&quot;;color:white"><b>Accuracy</b></span></b><b style="mso-bidi-font-weight:normal"><span style="font-size:16.0pt;mso-bidi-font-size:
-  11.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-hansi-font-family:&quot;Arial MT&quot;;
-  mso-bidi-font-family:&quot;Arial MT&quot;"><o:p></o:p></span></b></p>
-  </td>
- </tr>
- <tr style="mso-yfti-irow:1;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-top:none;mso-border-top-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-top:.75pt;margin-right:
-  0cm;margin-bottom:0cm;margin-left:.55pt;margin-bottom:.0001pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">1<o:p></o:p></span></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border-top:none;border-left:
-  none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
-  mso-border-top-alt:solid black .75pt;mso-border-left-alt:solid black .75pt;
-  mso-border-alt:solid black .75pt;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">1.0<o:p></o:p></span></p>
-  </td>
- </tr>
- <tr style="mso-yfti-irow:2;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-top:none;mso-border-top-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-top:.75pt;margin-right:
-  0cm;margin-bottom:0cm;margin-left:.55pt;margin-bottom:.0001pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">2<o:p></o:p></span></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border-top:none;border-left:
-  none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
-  mso-border-top-alt:solid black .75pt;mso-border-left-alt:solid black .75pt;
-  mso-border-alt:solid black .75pt;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">1.0<o:p></o:p></span></p>
-  </td>
- </tr>
- <tr style="mso-yfti-irow:3;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-top:none;mso-border-top-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-top:.75pt;margin-right:
-  0cm;margin-bottom:0cm;margin-left:.55pt;margin-bottom:.0001pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">3<o:p></o:p></span></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border-top:none;border-left:
-  none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
-  mso-border-top-alt:solid black .75pt;mso-border-left-alt:solid black .75pt;
-  mso-border-alt:solid black .75pt;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">1.0<o:p></o:p></span></p>
-  </td>
- </tr>
- <tr style="mso-yfti-irow:4;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-top:none;mso-border-top-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-top:.75pt;margin-right:
-  0cm;margin-bottom:0cm;margin-left:.55pt;margin-bottom:.0001pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">4<o:p></o:p></span></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border-top:none;border-left:
-  none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
-  mso-border-top-alt:solid black .75pt;mso-border-left-alt:solid black .75pt;
-  mso-border-alt:solid black .75pt;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">1.0<o:p></o:p></span></p>
-  </td>
- </tr>
- <tr style="mso-yfti-irow:5;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-top:none;mso-border-top-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-top:.75pt;margin-right:
-  0cm;margin-bottom:0cm;margin-left:.55pt;margin-bottom:.0001pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">5<o:p></o:p></span></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border-top:none;border-left:
-  none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
-  mso-border-top-alt:solid black .75pt;mso-border-left-alt:solid black .75pt;
-  mso-border-alt:solid black .75pt;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">1.0<o:p></o:p></span></p>
-  </td>
- </tr>
- <tr style="mso-yfti-irow:6;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-top:none;mso-border-top-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-top:.75pt;margin-right:
-  0cm;margin-bottom:0cm;margin-left:.55pt;margin-bottom:.0001pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">6<o:p></o:p></span></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border-top:none;border-left:
-  none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
-  mso-border-top-alt:solid black .75pt;mso-border-left-alt:solid black .75pt;
-  mso-border-alt:solid black .75pt;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">1.0<o:p></o:p></span></p>
-  </td>
- </tr>
- <tr style="mso-yfti-irow:7;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-top:none;mso-border-top-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-top:.75pt;margin-right:
-  0cm;margin-bottom:0cm;margin-left:.55pt;margin-bottom:.0001pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">7<o:p></o:p></span></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border-top:none;border-left:
-  none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
-  mso-border-top-alt:solid black .75pt;mso-border-left-alt:solid black .75pt;
-  mso-border-alt:solid black .75pt;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">1.0<o:p></o:p></span></p>
-  </td>
- </tr>
- <tr style="mso-yfti-irow:8;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-top:none;mso-border-top-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-top:.75pt;margin-right:
-  0cm;margin-bottom:0cm;margin-left:.55pt;margin-bottom:.0001pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">8<o:p></o:p></span></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border-top:none;border-left:
-  none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
-  mso-border-top-alt:solid black .75pt;mso-border-left-alt:solid black .75pt;
-  mso-border-alt:solid black .75pt;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">1.0<o:p></o:p></span></p>
-  </td>
- </tr>
- <tr style="mso-yfti-irow:9;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-top:none;mso-border-top-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-top:.75pt;margin-right:
-  0cm;margin-bottom:0cm;margin-left:.55pt;margin-bottom:.0001pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">9<o:p></o:p></span></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border-top:none;border-left:
-  none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
-  mso-border-top-alt:solid black .75pt;mso-border-left-alt:solid black .75pt;
-  mso-border-alt:solid black .75pt;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">1.0<o:p></o:p></span></p>
-  </td>
- </tr>
- <tr style="mso-yfti-irow:10;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-top:none;mso-border-top-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">10<o:p></o:p></span></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border-top:none;border-left:
-  none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
-  mso-border-top-alt:solid black .75pt;mso-border-left-alt:solid black .75pt;
-  mso-border-alt:solid black .75pt;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">1.0<o:p></o:p></span></p>
-  </td>
- </tr>
- <tr style="mso-yfti-irow:11;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-top:none;mso-border-top-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">11<o:p></o:p></span></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border-top:none;border-left:
-  none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
-  mso-border-top-alt:solid black .75pt;mso-border-left-alt:solid black .75pt;
-  mso-border-alt:solid black .75pt;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">1.0<o:p></o:p></span></p>
-  </td>
- </tr>
- <tr style="mso-yfti-irow:12;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-top:none;mso-border-top-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">12<o:p></o:p></span></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border-top:none;border-left:
-  none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
-  mso-border-top-alt:solid black .75pt;mso-border-left-alt:solid black .75pt;
-  mso-border-alt:solid black .75pt;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">0.9975728155339806<o:p></o:p></span></p>
-  </td>
- </tr>
- <tr style="mso-yfti-irow:13;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-top:none;mso-border-top-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">13<o:p></o:p></span></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border-top:none;border-left:
-  none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
-  mso-border-top-alt:solid black .75pt;mso-border-left-alt:solid black .75pt;
-  mso-border-alt:solid black .75pt;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">1.0<o:p></o:p></span></p>
-  </td>
- </tr>
- <tr style="mso-yfti-irow:14;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-top:none;mso-border-top-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">14<o:p></o:p></span></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border-top:none;border-left:
-  none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
-  mso-border-top-alt:solid black .75pt;mso-border-left-alt:solid black .75pt;
-  mso-border-alt:solid black .75pt;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">0.9975728155339806<o:p></o:p></span></p>
-  </td>
- </tr>
- <tr style="mso-yfti-irow:15;height:21.9pt">
-  <td width="359" valign="top" style="width:269.3pt;border:solid black 1.0pt;
-  border-top:none;mso-border-top-alt:solid black .75pt;mso-border-alt:solid black .75pt;
-  padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">15<o:p></o:p></span></p>
-  </td>
-  <td width="359" valign="top" style="width:269.3pt;border-top:none;border-left:
-  none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
-  mso-border-top-alt:solid black .75pt;mso-border-left-alt:solid black .75pt;
-  mso-border-alt:solid black .75pt;padding:0cm 0cm 0cm 0cm;height:21.9pt">
-  <p class="TableParagraph" align="center" style="margin-left:55.65pt;text-align:
-  center"><span style="font-size:16.0pt;mso-bidi-font-size:11.0pt">0.9975728155339806<o:p></o:p></span></p>
-  </td>
- </tr>
- </tbody></table><br></p></div>
-
-## Results
-
-The results of the KNN classifier for different values of K are displayed in the console. The output includes the value of K used for the test set and summary information for each K value, including the number of correctly classified test instances, the total number of instances in the test set, and the accuracy.
-
-An example of the output:
-```
-K Value: 12
-Number of correctly classified instances: 444
-Total number of instances: 445
-Accuracy: 0.9975728155339806
+```mermaid
+flowchart LR
+    A[BankNote_Authentication.csv<br/>1,372 rows] --> B[Shuffle rows]
+    B --> C[Z-score each feature<br/>v − mean / std]
+    C --> D[Split<br/>960 train · 412 test]
+    D --> E{For k = 1 … 67}
+    E --> F[Distance from each test note<br/>to all 960 training notes]
+    F --> G[Take the k nearest<br/>and count votes]
+    G --> H[Accuracy for this k]
+    H --> E
+    H --> I[output.png +<br/>KNN_Report.pdf]
 ```
 
-## Conclusion
+1. **Normalise:** every feature becomes `(v − mean) / std`, so no feature dominates the distance.
+2. **Measure:** for each test note, `euclidean_distance` is computed against all 960 training notes.
+3. **Vote:** `argsort()[:k]` keeps the k closest notes and counts their classes. The majority wins.
+4. **Break ties:** with an even k the vote can split evenly. The script then returns the class of the **first training row**.
+5. **Score:** accuracy is correct predictions ÷ 412.
 
-This code provides implementation of a KNN classifier from scratch using Python. It demonstrates the steps involved in training and testing a KNN classifier, including data normalization, distance calculation, and prediction. By experimenting with different values of K, the code evaluates the performance of the classifier and provides accuracy metrics for each K value.
+## 📊 Results
 
-## Contributing
+The split is random on every run, so the script was run 20 times with different shuffles:
 
-Contributions are welcome! If you find any issues or have suggestions for improvement, please open an issue or submit a pull request.
+<p align="center">
+  <img src="assets/knn-accuracy.png" alt="Test accuracy for k = 1 to 67: about 99.8% for small k, falling slowly to about 98.2% at k = 67" width="100%" />
+</p>
 
+| k | 1 | 3 | 5 | **7** | 11 | 21 | 41 | 67 |
+|---|---|---|---|---|---|---|---|---|
+| **Mean accuracy** | 99.78% | 99.81% | 99.82% | **99.84%** | 99.61% | 98.99% | 98.85% | 98.20% |
+| **Lowest of 20** | 99.51% | 99.51% | 99.51% | 99.51% | 98.54% | 98.30% | 98.30% | 96.84% |
 
-## Team
+- **Small k wins.** Genuine and forged notes form tight, well-separated groups, so the nearest few neighbours almost always agree. Larger k pulls in notes from the other group near the border.
+- **No single best k.** k = 1 shared the top score in 8 of the 20 shuffles. In the others the best k was anywhere from 2 to 16.
+- **Same as the library:** for every odd k, all 412 predictions match scikit-learn's `KNeighborsClassifier` on the same split. With an even k, up to 6 of 412 predictions differ because the two break ties differently.
 
-- [Khaled Ashraf Hanafy Mahmoud - 20190186](https://github.com/KhaledAshrafH).
-- [Noura Ashraf Abdelnaby Mansour - 20190592](https://github.com/NouraAshraff).
-- [Samaa Khalifa Elsayed Othman - 20190247](https://github.com/SamaaKhalifa).
+Each k is also printed to the console and the report:
 
-## License
+```text
+k value : 7
+Number of correctly classified instances : 412.0
+Total number of instances : 412
+Accuracy : 1.0
+```
 
-This program is licensed under the [MIT License](LICENSE.md).
+## 📄 The PDF Report
 
+`main.py` writes `KNN_Report.pdf` on every run. It holds:
+
+- the date, time and authors;
+- the console block above for all 67 values of k;
+- the accuracy curve (`output.png`);
+- a **k / accuracy** table.
+
+The committed [`KNN_Report.pdf`](KNN_Report.pdf) comes from an earlier run; yours will differ slightly because the split is random.
+
+## 🛠️ Tech Stack
+
+| Area | Technologies |
+|---|---|
+| **Language** | Python 3 |
+| **Model** | k-Nearest Neighbours from scratch (Euclidean distance, majority vote) |
+| **Data** | pandas (loading, shuffling), NumPy (z-score normalisation, distances) |
+| **Reporting** | Matplotlib (accuracy curve), FPDF 1.7.2 (PDF report) |
+| **Reference check** | scikit-learn `KNeighborsClassifier` (imported; the comparison code is commented out) |
+
+## 📁 Project Structure
+
+```text
+KNN-Classifier
+├── main.py                          # KNN_Classifier class, k = 1…67 sweep, plot, PDF report
+├── BankNote_Authentication.csv      # 1,372 banknotes, 4 features + class
+├── KNN_Report.pdf                   # report from an earlier run (regenerated by main.py)
+├── .github/workflows/
+│   └── python-package-conda.yml     # conda + flake8 + pytest template (fails, see above)
+└── LICENSE.md
+```
+
+## 🚀 Getting Started
+
+**Prerequisites:** Python 3.8 or newer.
+
+```bash
+git clone https://github.com/KhaledAshrafH/KNN-Classifier.git
+cd KNN-Classifier
+pip install numpy pandas matplotlib scikit-learn "fpdf==1.7.2"
+python main.py
+```
+
+The full sweep (67 × 412 × 960 distances) takes about a minute. The script prints each k, shows the accuracy plot, and writes `output.png` and `KNN_Report.pdf` next to `main.py`. Pin `fpdf==1.7.2`: the report uses the classic PyFPDF API (`txt=`, `ln=`).
+
+## 👥 Team
+
+| Name | GitHub |
+|---|---|
+| Khaled Ashraf Hanafy | [@KhaledAshrafH](https://github.com/KhaledAshrafH) |
+| Noura Ashraf Abdelnaby | [@NouraAshraff](https://github.com/NouraAshraff) |
+| Samaa Khalifa Elsayed | [@SamaaKhalifa](https://github.com/SamaaKhalifa) |
+
+## 🙏 Acknowledgments
+
+The data is the [Banknote Authentication dataset](https://archive.ics.uci.edu/dataset/267/banknote+authentication) from the UCI Machine Learning Repository.
+
+## 📄 License
+
+Distributed under the **MIT License**. See [`LICENSE.md`](LICENSE.md) for details.
+
+---
+
+<div align="center">
+  <sub>Built by <a href="https://github.com/KhaledAshrafH">Khaled Ashraf</a> &nbsp;·&nbsp; <a href="https://khaledashraf.vercel.app/en">Portfolio</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/5aleda4rf">LinkedIn</a></sub>
+  <br />
+  <sub>If you find this project useful, consider giving it a ⭐</sub>
+</div>
